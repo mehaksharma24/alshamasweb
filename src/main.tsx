@@ -12,6 +12,12 @@ import '@fontsource/barlow/600.css';
 import '@fontsource/barlow/700.css';
 import './index.css';
 
+// Discourage saving images: no right-click menu and no dragging on pictures.
+// (Browsers can't fully prevent copying — screenshots still work — but this stops casual "Save image as".)
+const onImage = (e: Event) => e.target instanceof Element && !!e.target.closest('img, picture, svg image');
+document.addEventListener('contextmenu', e => { if (onImage(e)) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (onImage(e)) e.preventDefault(); });
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <LangProvider>
